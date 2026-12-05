@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<!--
+	Massively by HTML5 UP
+	html5up.net | @ajlkn
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<html lang="es">
+	<head>
+		<title>Portafolio de Gestión y Visualización de Datos</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	
+<body>
+<div id="wrapper">
+  <div id="intro">
+    <h1>Gestión y Visualización<br />de Datos</h1>
+    <p>Ivannia Carrillo Castillo · B41458 · Universidad de Costa Rica</p>
+    <a href="#sobre-mi" class="button">Ver portafolio</a>
+  </div>
+  <nav id="nav" aria-label="Navegación principal">
+    <ul class="links">
+      <li><a href="#sobre-mi">Sobre mí</a></li>
+      <li><a href="#herramientas">Herramientas</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+    </ul>
+  </nav>
+  <main id="main">
+    <section class="post" id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <p>¡Hola! Soy Ivannia Carrillo Castillo, profesional en Economía Agrícola y Agronegocios. Me gusta trabajar con datos porque me ayudan a entender mejor lo que pasa en una finca o en un negocio y a tomar decisiones con más claridad.</p>
+      <p>En este portafolio comparto tres proyectos que reflejan lo que he aprendido. Te cuento cómo preparé los datos, qué encontré y cómo presenté los resultados para que sean fáciles de entender.</p>
+    </section>
+    <section class="post" id="herramientas">
+      <h2>Herramientas</h2>
+      <ul>
+        <li><strong>Power BI, Power Query y Python</strong> para preparar, analizar y presentar datos.</li>
+        <li><strong>SQL Server</strong> para restaurar la base ContosoRetailDW y conectarla a Power BI.</li>
+        <li><strong>Excel</strong> para organizar datos, hacer cálculos y comparar escenarios.</li>
+      </ul>
+    </section>
+    <section class="post" id="proyectos"><h2>Proyectos</h2><p>Tres análisis sobre ventas, inventario y evaluación económica.</p></section>
+    <section class="posts" aria-label="Lista de proyectos"><article><header><h3>Ventas y rentabilidad en Superstore</h3></header><p>¿Qué categorías venden más y cuáles generan mayor ganancia?</p><a class="button" href="#superstore">Ver proyecto</a></article><article><header><h3>Ventas e inventario en ContosoRetailDW</h3></header><p>¿Cómo cambiaron las ventas y qué marcas concentraron el inventario al cierre?</p><a class="button" href="#contoso">Ver proyecto</a></article><article><header><h3>Evaluación económica de un biodigestor</h3></header><p>¿Cómo cambia la rentabilidad de la inversión al variar los costos y la tasa de descuento?</p><a class="button" href="#biodigestor">Ver proyecto</a></article></section>
+    <section class="post" id="superstore"><h2>Ventas, ganancias y envíos en Superstore</h2><h3>Pregunta</h3><p>¿Qué se relaciona con la ganancia por pedido, cómo evolucionaron las ventas y qué podemos saber sobre el servicio al cliente?</p><h3>Obtención de datos</h3><p>Usé las hojas de pedidos y devoluciones de Superstore Dataset. Los pedidos corresponden a 2019 y 2020.</p><h3>Limpieza y transformación</h3><p>En Power Query revisé los tipos de datos, calculé los días entre pedido y envío y excluí los plazos negativos del análisis de envío. Conservé esas filas para el análisis comercial. Quité los códigos repetidos de devoluciones.</p><h3>Modelado</h3><p>Agrupé los registros por pedido para calcular correlaciones de Pearson y por mes para analizar las ventas. Comparé los códigos de devoluciones con los pedidos.</p><h3>Visualización y resultados</h3><p>El informe en Power BI usó gráficos de columnas, visualizaciones en Python y un filtro por región. Technology lideró en ventas y ganancias. Furniture vendió casi lo mismo que Office Supplies y dejó una ganancia mucho menor. La mediana del tiempo de envío rondó cuatro días en cada región. El conjunto de datos carecía de una medida directa de satisfacción y las devoluciones correspondían a un período distinto.</p><h3>Correlación con la ganancia por pedido</h3><table><thead><tr><th>Variable</th><th>Correlación de Pearson</th></tr></thead><tbody><tr><td>Ventas</td><td>0,59</td></tr><tr><td>Unidades</td><td>0,13</td></tr><tr><td>Días de envío</td><td>−0,01</td></tr></tbody></table><h3>Documentación</h3><p>Fuente de los resultados: Análisis de pedidos de Superstore, Caso 3, reporte complementario del curso AE-0163.</p><p><a href="proyectos/superstore/Reporte_Caso_3_Superstore.docx">Descargar el reporte de Superstore (Word)</a></p><a href="#proyectos">Volver a proyectos</a></section><section class="post" id="contoso">
+<h2>Ventas e inventario en ContosoRetailDW</h2>
+<h3>Problema y preguntas</h3>
+<p>Analicé cómo cambiaron las ventas entre 2007 y 2009, qué marcas vendieron más y cuáles concentraron más existencias al cierre.</p>
+<h3>Obtención de datos</h3>
+<p>Restauré en SQL Server una copia de ContosoRetailDW, la base de demostración de Microsoft. Después conecté Power BI Desktop al servidor local e importé seis tablas.</p>
+<h3>Preparación de datos</h3>
+<p>Seleccioné las tablas y campos necesarios, limité el análisis a 2007–2009 y filtré los registros identificados en USD.</p>
+<h3>Modelado</h3>
+<p>Construí una constelación de hechos. Ventas e inventario comparten cuatro dimensiones: fecha, producto, tienda y moneda. Verifiqué ocho relaciones activas de uno a muchos y creé medidas DAX para ventas, unidades, costo de ventas, margen bruto e inventario al cierre.</p>
+<figure><img style="max-width:100%;height:auto" src="proyectos/contoso/figura-000.png" alt="Relaciones entre las dos tablas de hechos y las cuatro dimensiones en Power BI"><figcaption>Modelo de constelación desarrollado en Power BI.</figcaption></figure>
+<h3>Visualización y resultados</h3>
+<figure><img style="max-width:100%;height:auto" src="proyectos/contoso/figura-001.png" alt="Tablero con indicadores, evolución de ventas y comparación de ventas e inventario por marca"><figcaption>Vista del tablero de ventas e inventario para 2007–2009.</figcaption></figure>
+<p>Las ventas cayeron cerca de un 18 % entre 2007 y 2009. Contoso fue la marca con mayores ventas y más inventario al cierre. El margen bruto del período fue de 56,78 %.</p>
+<h3>Documentación</h3>
+<p><a href="proyectos/contoso/Caso_2_ContosoRetailDW.pdf">Consultar el informe del Caso 2 y sus medidas DAX (PDF)</a></p>
+<a href="#proyectos">Volver a proyectos</a></section><section class="post" id="biodigestor"><h2>Evaluación económica de un biodigestor en San Vito</h2><h3>Pregunta</h3><p>Un biodigestor aprovecha los residuos de los cerdos para producir biogás y un líquido que se puede usar como fertilizante, llamado biol. En este proyecto quise saber si el ahorro en gas y fertilizantes alcanzaría para pagar la instalación y el mantenimiento del biodigestor en una finca de San Vito.</p><h3>Obtención de datos</h3><p>Usé información del productor sobre gas LP y fertilizantes, una cotización del proveedor y estimaciones de excavación, mantenimiento y material filtrante.</p><h3>Limpieza y transformación</h3><p>Expresé los costos y beneficios en colones constantes y convertí el consumo de gas a un costo anual. En el escenario base, supuse que el biogás y el biol sustituirían todo el gasto en gas LP y fertilizantes. Ese supuesto requiere validación.</p><h3>Modelado</h3><p>Construí un flujo de caja a 20 años en Excel. El escenario base usa una inversión inicial de ₡3.697.939, beneficios estimados de ₡447.612 al año y costos operativos de ₡290.915 al año. La tasa de descuento base es del 12 %.</p><h3>Visualización y resultados</h3><table><thead><tr><th>Escenario</th><th>VAN</th><th>TIR</th><th>Recuperación simple</th></tr></thead><tbody><tr><td>Pesimista</td><td>−₡4.699.930</td><td>No existe</td><td>No se recupera</td></tr><tr><td>Base</td><td>−₡2.527.500</td><td>−1,53 %</td><td>Fuera del horizonte</td></tr><tr><td>Optimista</td><td>₡378.862</td><td>9,68 %</td><td>8,7 años</td></tr></tbody></table><p>Con los supuestos del escenario base, la finca ahorraría aproximadamente ₡156.697 al año después de pagar los gastos de operación. Con ese ahorro, no recuperaría la inversión en los 20 años analizados. Solo el escenario optimista dio un VAN positivo, porque combina una inversión más baja, menores costos de operación, mayores ahorros y una tasa de descuento del 8 %. El VAN expresa en dinero de hoy cuánto queda después de cubrir la inversión. La TIR expresa el rendimiento estimado como porcentaje y la recuperación simple indica cuántos años tomaría recuperar lo invertido sin aplicar la tasa de descuento.</p><h3>Documentación</h3><p>Fuente: Biodigestor_San_Vito_analisis_final.xlsx, hojas Supuestos, Flujo de caja y Sensibilidad.</p><p><a href="proyectos/biodigestor/Biodigestor_San_Vito_analisis_final.xlsx">Descargar el análisis del biodigestor (Excel)</a></p><a href="#proyectos">Volver a proyectos</a></section>
+  </main>
+  <div id="copyright"><ul><li>Diseño <a href="https://html5up.net">HTML5 UP</a></li></ul></div>
+</div>
+<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/jquery.scrollex.min.js"></script>
+			<script src="assets/js/jquery.scrolly.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+
+	</body>
+</html>
